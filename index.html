@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Alibi AI - Craft Your Flawless Narrative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a0dad; /* Dark Purple */
+            --secondary-color: #ffd700; /* Gold */
+            --accent-color: #00bcd4; /* Cyan */
+            --dark-bg: #1a1a2e; /* Dark Blue-Purple */
+            --light-text: #e0e0e0;
+            --dark-text: #333;
+            --card-bg: #2b2b4d;
+            --border-radius: 8px;
+            --font-main: 'Montserrat', sans-serif;
+            --font-mono: 'Roboto Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--light-text);
+            background-color: var(--dark-bg);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(26, 26, 46, 0.95); /* Slightly transparent dark-bg */
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            letter-spacing: -1px;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-menu ul li {
+            margin-left: 2rem;
+        }
+
+        .nav-menu ul li a {
+            color: var(--light-text);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light-text);
+            overflow: hidden;
+            padding-top: 60px; /* Account for fixed header */
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.pexels.com/photos/7688498/pexels-photo-7688498.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: var(--border-radius);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4);
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--card-bg); /* Slightly lighter dark background */
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Features Section */
+        #features .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border-left-color: var(--secondary-color);
+        }
+
+        .feature-card i { /* Placeholder for icon, if using a font icon library */
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .feature-card .icon-placeholder {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark-bg);
+            font-weight: bold;
+        }
+
+
+        /* How It Works Section */
+        #how-it-works .steps-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .step-card {
+            flex-basis: 30%;
+            min-width: 280px;
+            background-color: var(--dark-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            border-bottom: 4px solid var(--primary-color);
+            transition: border-bottom-color 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .step-card .step-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+        }
+
+        .step-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        #how-it-works img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Alibi Generator Form */
+        #alibi-generator {
+            padding: 80px 0;
+            background-color: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #alibi-generator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.pexels.com/photos/7688554/pexels-photo-7688554.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.2) blur(3px);
+            z-index: 0;
+        }
+
+        #alibi-generator .container {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(43, 43, 77, 0.85); /* Slightly transparent card-bg */
+            padding: 40px;
+            border-radius: var(--border-radius);
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .alibi-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .alibi-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-align: left;
+        }
+
+        .alibi-form input[type="text"],
+        .alibi-form input[type="datetime-local"],
+        .alibi-form textarea,
+        .alibi-form select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            font-size: 1rem;
+            font-family: var(--font-main);
+            transition: border-color 0.3s ease;
+        }
+
+        .alibi-form input:focus,
+        .alibi-form textarea:focus,
+        .alibi-form select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+
+        .alibi-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        #alibi-output {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background-color: var(--dark-bg);
+            border-radius: var(--border-radius);
+            border: 2px dashed var(--accent-color);
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            color: var(--light-text);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #alibi-output::before {
+            content: 'YOUR PERFECT ALIBI:';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-family: var(--font-main);
+        }
+        #alibi-output p {
+            padding-top: 20px;
+            margin: 0;
+            white-space: pre-wrap; /* Preserve line breaks */
+        }
+        #alibi-output.generating {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        /* Testimonials Section */
+        #testimonials .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--dark-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '“';
+            font-size: 5rem;
+            color: rgba(var(--primary-color), 0.3);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--secondary-color);
+            text-align: right;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d0d1a; /* Even darker than dark-bg */
+            color: var(--light-text);
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer .social-links a {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: var(--light-text);
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        footer p {
+            margin-top: 1rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Hide nav for mobile, could add a hamburger menu */
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .step-card {
+                flex-basis: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 0.9rem;
+            }
+
+            .feature-card, .testimonial-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Perfect Alibi AI</a>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#alibi-generator">Generator</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Perfect Alibi AI: Your Untraceable Truth.</h1>
+                <p>Crafting bespoke, hyper-realistic narratives for any situation. From mundane explanations to complex temporal paradoxes, our AI ensures your absence is perfectly accounted for.</p>
+                <a href="#alibi-generator" class="btn">Generate Your Alibi</a>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <h2>Why Choose Perfect Alibi AI?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon-placeholder">🧠</div>
+                        <h3>Hyper-Realistic</h3>
+                        <p>Our advanced AI seamlessly integrates with real-world events and personal details, creating stories that are not just believable, but verifiable.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-placeholder">✨</div>
+                        <h3>Fully Customizable</h3>
+                        <p>Whether you need a simple excuse for a late meeting or a complex narrative for a temporal anomaly, we tailor every detail to your exact specifications.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-placeholder">🔒</div>
+                        <h3>Discreet & Secure</h3>
+                        <p>Your privacy is paramount. All data is processed with state-of-the-art encryption, ensuring your secrets remain safe and untraceable.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-placeholder">⚡</div>
+                        <h3>Instant Generation</h3>
+                        <p>No more waiting. Receive your meticulously crafted, flawless narrative in mere moments, ready to deploy when you need it most.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <div class="container">
+                <h2>The Flawless Alibi Process</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h3>Tell Us Your Need</h3>
+                        <p>Simply input the essential details: time, location, duration of absence, and any specific context you need us to weave in.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h3>AI Crafts Masterpiece</h3>
+                        <p>Our sophisticated neural networks analyze your input, cross-reference data, and synthesize a unique, airtight alibi narrative.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h3>Receive Your Alibi</h3>
+                        <p>Get a detailed, comprehensive story, complete with plausible events, supporting characters, and even potential "witnesses."</p>
+                    </div>
+                </div>
+                <img src="https://images.pexels.com/photos/5798157/pexels-photo-5798157.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="AI hand creating data" loading="lazy">
+            </div>
+        </section>
+
+        <section id="alibi-generator">
+            <div class="container">
+                <h2>Craft Your Next Alibi</h2>
+                <p>Enter the details below and let our AI fabricate your perfect cover story.</p>
+                <form id="alibiForm" class="alibi-form">
+                    <div class="form-group">
+                        <label for="absenceTime">When did you need to be somewhere else?</label>
+                        <input type="datetime-local" id="absenceTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="absenceLocation">Where were you *supposed* to be?</label>
+                        <input type="text" id="absenceLocation" placeholder="e.g., The Annual Gala, My Aunt's Birthday" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="desiredAlibiType">Alibi Type / Complexity:</label>
+                        <select id="desiredAlibiType">
+                            <option value="mundane">Mundane (traffic, sick pet)</option>
+                            <option value="complex">Complex (unexpected emergency, technical issue)</option>
+                            <option value="paradox">Temporal Paradox (parallel dimension incident)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="keyDetails">Any key details to include? (e.g., "I hate clowns", "I was researching rare butterflies")</label>
+                        <textarea id="keyDetails" placeholder="Leave blank for pure AI creativity."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Generate Flawless Alibi</button>
+                </form>
+                <div id="alibi-output">
+                    <p>Your expertly crafted alibi will appear here...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>What Our Clients Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"Absolutely incredible! My spouse never suspected a thing about my 'unexpected trip to the moon rock convention'. Perfect Alibi AI truly saved my weekend."</p>
+                        <span class="author">- Anonymous Client, Stardate 7688548</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"I needed to be in two places at once due to a minor quantum entanglement issue. Perfect Alibi AI not only made it happen but provided an explanation so convincing, I almost believed it myself."</p>
+                        <span class="author">- Temporal Traveler #35885210</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The detail was astounding. The AI even created plausible 'witnesses' and 'receipts' for my 'sudden passion for artisanal pickle-making class'. Truly a masterclass in deception."</p>
+                        <span class="author">- Skeptical Professional, Code 7688588</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Ready to Redefine Your Reality?</h2>
+                <p>Have questions? Need a custom solution? Our support team is here (or not, depending on their alibi).</p>
+                <a href="mailto:support@perfectalibiai.com" class="btn">Contact Us</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <!-- Placeholder for social icons -->
+                <a href="#"><img src="https://img.icons8.com/ios-filled/24/e0e0e0/twitter.png" alt="Twitter"/></a>
+                <a href="#"><img src="https://img.icons8.com/ios-filled/24/e0e0e0/linkedin.png" alt="LinkedIn"/></a>
+                <a href="#"><img src="https://img.icons8.com/ios-filled/24/e0e0e0/facebook-new.png" alt="Facebook"/></a>
+            </div>
+            <p>&copy; 2024 Perfect Alibi AI. All rights reserved. (Or so we claim.)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Alibi Generator Form Logic
+            const alibiForm = document.getElementById('alibiForm');
+            const alibiOutput = document.getElementById('alibi-output');
+
+            alibiForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                alibiOutput.classList.add('generating');
+                alibiOutput.innerHTML = '<p>Generating your perfectly plausible narrative... please wait.</p>';
+
+                const absenceTime = document.getElementById('absenceTime').value;
+                const absenceLocation = document.getElementById('absenceLocation').value;
+                const desiredAlibiType = document.getElementById('desiredAlibiType').value;
+                const keyDetails = document.getElementById('keyDetails').value;
+
+                // Simulate AI generation delay
+                setTimeout(() => {
+                    let generatedAlibi = "";
+                    let time = absenceTime ? new Date(absenceTime).toLocaleString() : "an undisclosed time";
+
+                    switch (desiredAlibiType) {
+                        case 'mundane':
+                            generatedAlibi = `On ${time}, you were undeniably caught in a sudden, unforeseen traffic surge caused by an escaped flock of exotic parrots near the ${absenceLocation} vicinity. Your attempts to navigate were futile, leading to an unavoidable delay. The parrots were eventually herded by a group of highly enthusiastic birdwatchers, but not before they caused significant chaos. ${keyDetails ? `Additionally, your notes indicate: ${keyDetails}` : ''}`;
+                            break;
+                        case 'complex':
+                            generatedAlibi = `During the critical period around ${time}, you were unexpectedly summoned to assist in an urgent, top-secret archaeological excavation. A rare, undocumented artifact was discovered beneath the foundation of a newly proposed skyscraper, requiring immediate, discreet attention away from ${absenceLocation}. The nature of the find, involving ancient alien carvings, necessitated your unique expertise. ${keyDetails ? `Further classified details: ${keyDetails}` : ''}`;
+                            break;
+                        case 'paradox':
+                            generatedAlibi = `At precisely ${time}, while en route to ${absenceLocation}, you inadvertently slipped through a localized micro-wormhole. This temporal anomaly deposited you momentarily into a parallel dimension where sentient teacups were debating existential philosophy. Your heroic efforts to prevent a teapot uprising consumed your temporal displacement. You've only just managed to re-stabilize your quantum signature. ${keyDetails ? `Critical logs indicate: ${keyDetails}` : ''}`;
+                            break;
+                        default:
+                            generatedAlibi = `Our AI is currently processing your request for a bespoke alibi regarding your absence from ${absenceLocation} at ${time}. Initial analysis suggests a complex narrative involving pigeons, a misdirected space launch, and a minor governmental misunderstanding. More details to follow. ${keyDetails ? `Supplementary data: ${keyDetails}` : ''}`;
+                    }
+
+                    alibiOutput.innerHTML = `<p>${generatedAlibi}</p>`;
+                    alibiOutput.classList.remove('generating');
+                }, 2000); // 2 second delay for simulation
+            });
+        });
+    </script>
+</body>
+</html>
