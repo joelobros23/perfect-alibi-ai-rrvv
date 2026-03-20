@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Perfect Alibi AI - Your Unquestionable Absence</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕵️</text></svg>">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-bg: #0A0A0A;
+            --secondary-bg: #1A1A1A;
+            --text-color: #E0E0E0;
+            --accent-color: #6A0DAD; /* Deep Purple */
+            --light-accent: #9370DB; /* Medium Purple */
+            --border-color: #333;
+            --font-family: 'Montserrat', sans-serif;
+            --header-height: 80px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;700&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'); /* Font Awesome for Icons */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--light-accent);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-color);
+            margin-bottom: 0.8em;
+        }
+
+        h1 { font-size: 2.8em; }
+        h2 { font-size: 2.2em; }
+        h3 { font-size: 1.8em; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            margin-left: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 1.1em;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-services {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/7688548/pexels-photo-7688548.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top left, rgba(106, 13, 173, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at bottom right, rgba(106, 13, 173, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-services h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(106, 13, 173, 0.5);
+        }
+
+        .hero-services p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(106, 13, 173, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 13, 173, 0.6);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            padding: 80px 0;
+            background-color: var(--primary-bg);
+        }
+
+        .services-grid h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5em;
+            color: var(--accent-color);
+            position: relative;
+        }
+
+        .services-grid h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--light-accent);
+            border-radius: 2px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background-color: var(--secondary-bg);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(106, 13, 173, 0.3);
+            border-color: var(--accent-color);
+        }
+
+        .service-card i {
+            font-size: 3em;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            color: var(--light-accent);
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        .service-card p {
+            font-size: 1.05em;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 20px;
+            flex-grow: 1; /* Allow paragraph to take up space */
+        }
+
+        .service-card .btn-secondary {
+            display: inline-block;
+            background-color: var(--light-accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .service-card .btn-secondary:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Testimonial/Quote Section (Optional) */
+        .quote-section {
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.pexels.com/photos/7688498/pexels-photo-7688498.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            font-style: italic;
+            font-size: 1.5em;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(106, 13, 173, 0.15) 0%, transparent 70%);
+        }
+
+
+        .quote-section p {
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-section cite {
+            display: block;
+            font-size: 0.8em;
+            margin-top: 20px;
+            color: var(--light-accent);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: var(--primary-bg);
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            margin-bottom: 60px;
+            font-size: 2.5em;
+            color: var(--accent-color);
+            position: relative;
+        }
+        .how-it-works h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--light-accent);
+            border-radius: 2px;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .step-card {
+            background-color: var(--secondary-bg);
+            border-radius: 10px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .step-card .icon {
+            font-size: 2.5em;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .step-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: var(--light-accent);
+        }
+
+        .step-card p {
+            font-size: 1em;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--secondary-bg);
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cta-section h2 {
+            color: var(--accent-color);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .footer-links li {
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            font-size: 1em;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: var(--text-color);
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 5px 15px;
+            }
+
+            .hero-services h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-services p {
+                font-size: 1em;
+            }
+
+            .services-grid h2, .how-it-works h2, .cta-section h2 {
+                font-size: 2em;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-section p {
+                font-size: 1.2em;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step-card {
+                width: 90%;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .footer-links li {
+                margin: 5px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5em;
+            }
+            .hero-services h1 {
+                font-size: 2em;
+            }
+            .services-grid h2, .how-it-works h2, .cta-section h2 {
+                font-size: 1.8em;
+            }
+            .service-card h3 {
+                font-size: 1.4em;
+            }
+            .quote-section p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">Perfect Alibi <span>AI</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-services">
+            <div class="container">
+                <h1>Crafting Your Unquestionable Absence</h1>
+                <p>From a forgotten appointment to a temporal displacement, Perfect Alibi AI provides meticulous, context-rich narratives designed to seamlessly explain any absence, anywhere, anytime.</p>
+                <a href="#our-services" class="btn-primary">Explore Our Solutions</a>
+            </div>
+        </section>
+
+        <section id="our-services" class="services-grid">
+            <div class="container">
+                <h2>Our Bespoke Alibi Solutions</h2>
+                <div class="grid-container">
+                    <div class="service-card">
+                        <i class="fas fa-mug-hot"></i>
+                        <h3>Mundane & Everyday Excuses</h3>
+                        <p>Need to explain why you missed a meeting, were late for dinner, or couldn't make it to that social gathering? Our AI crafts believable, relatable scenarios that blend effortlessly into daily life, complete with subtle supporting details.</p>
+                        <a href="contact.html" class="btn-secondary">Get a Mundane Alibi</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-code-branch"></i>
+                        <h3>Complex & Multi-Layered Narratives</h3>
+                        <p>For situations demanding more intricate explanations, our system designs detailed, interconnected alibis. We factor in timelines, potential witnesses, and digital footprints to build a robust, air-tight narrative that withstands scrutiny.</p>
+                        <a href="contact.html" class="btn-secondary">Request Complex Alibi</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-infinity"></i>
+                        <h3>Temporal Paradox Alibis</h3>
+                        <p>Venturing into the truly extraordinary? For explanations involving improbable occurrences, time-dilation, or even minor historical anomalies, our advanced AI weaves plausible justifications that challenge reality itself. Handle with care!</p>
+                        <a href="contact.html" class="btn-secondary">Consult for Temporal</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Cognitive Alibi Enhancement</h3>
+                        <p>Not just the story, but the conviction. We offer guidance and subtle prompts to help you internalize your alibi, ensuring your delivery is as hyper-realistic and confident as the narrative itself. Mind over matter, crafted by AI.</p>
+                        <a href="contact.html" class="btn-secondary">Enhance Conviction</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>Geographical & Locational Specifics</h3>
+                        <p>Whether you claim to be stuck in traffic on another continent or lost in a digital dimension, our AI tailors alibis with precise geographical and environmental details, adding layers of authenticity to your story.</p>
+                        <a href="contact.html" class="btn-secondary">Specify Location</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-layer-group"></i>
+                        <h3>Alibi Layering & Expansion</h3>
+                        <p>Already have a basic story but need to build it out? Our service can take your initial premise and expand it into a comprehensive, defensible alibi, filling in gaps and adding compelling details.</p>
+                        <a href="contact.html" class="btn-secondary">Expand My Alibi</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <div class="container">
+                <p>"The art of absence perfected. Perfect Alibi AI didn't just give me an excuse; it gave me an alternate reality so compelling, even I almost believed it."</p>
+                <cite>- A Satisfied Client (Identity Concealed)</cite>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2>The Perfect Alibi Process</h2>
+                <p>Our sophisticated AI makes crafting your perfect absence straightforward and seamless.</p>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <span class="icon fas fa-clipboard-question"></span>
+                        <h3>1. Define Your Need</h3>
+                        <p>Simply tell us where you were supposed to be, when, and the desired outcome. The more details, the better.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="icon fas fa-brain"></span>
+                        <h3>2. AI Generates</h3>
+                        <p>Our AI analyzes context, intent, and probability to generate several hyper-realistic alibi options for your review.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="icon fas fa-check-circle"></span>
+                        <h3>3. Refine & Confirm</h3>
+                        <p>Choose your preferred alibi, refine details with our guidance, and receive your bespoke narrative ready for deployment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Craft Your Flawless Absence?</h2>
+                <p>Don't let inconvenient realities define your narrative. Let Perfect Alibi AI empower you with the perfect explanation.</p>
+                <a href="contact.html" class="btn-primary">Get Your Bespoke Alibi Today</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Perfect Alibi <span>AI</span></div>
+            <nav>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2023 Perfect Alibi AI. All rights reserved. <br>Disclaimer: For entertainment and hypothetical use only. Please use responsibly and ethically.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Basic JavaScript for active navigation link highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const footerLinks = document.querySelectorAll('.footer-links a');
+
+            navLinks.forEach(link => {
+                const linkPath = link.getAttribute('href').split('/').pop();
+                if (linkPath === currentPath) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            footerLinks.forEach(link => {
+                const linkPath = link.getAttribute('href').split('/').pop();
+                if (linkPath === currentPath) {
+                    link.classList.add('active'); // Apply active style to footer link too
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Smooth scroll for hero button
+            const exploreBtn = document.querySelector('.hero-services .btn-primary');
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
