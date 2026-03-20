@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Perfect Alibi AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #1a1a2e;
+            --secondary-bg: #16213e;
+            --accent-color: #e94560;
+            --text-color: #e0e0e0;
+            --light-text: #b0b0b0;
+            --card-bg: #0f3460;
+            --border-color: #0f3460;
+            --button-hover: #b82d49;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--secondary-bg);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(22, 33, 62, 0.8), rgba(22, 33, 62, 0.8)), url('https://images.pexels.com/photos/7688588/pexels-photo-7688588.jpeg?auto=compress&cs=tinysrgb&h=650&w=940') no-repeat center center/cover;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--light-text);
+        }
+
+        /* Pricing Plans */
+        .pricing-plans {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--primary-bg);
+        }
+
+        .pricing-plans h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            color: var(--text-color);
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .plan-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .plan-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .plan-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2em;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .plan-card .price {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        .plan-card .price span {
+            font-size: 0.5em;
+            font-weight: 400;
+            color: var(--light-text);
+        }
+
+        .plan-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .plan-card ul li {
+            margin-bottom: 10px;
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-card ul li::before {
+            content: '✓';
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .plan-card .btn-select {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: auto; /* Pushes button to the bottom */
+        }
+
+        .plan-card .btn-select:hover {
+            background-color: var(--button-hover);
+        }
+
+        /* Testimonials (Optional) */
+        .testimonials {
+            background-color: var(--secondary-bg);
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .testimonials h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: var(--text-color);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: left;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card .author {
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-bg);
+            color: var(--light-text);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        footer .footer-links li {
+            margin: 0 15px;
+        }
+
+        footer .footer-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0 15px 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .pricing-plans h2, .testimonials h2 {
+                font-size: 2em;
+            }
+
+            .plans-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5em;
+            }
+
+            .nav-links a {
+                font-size: 0.9em;
+            }
+
+            .plan-card h3 {
+                font-size: 1.8em;
+            }
+
+            .plan-card .price {
+                font-size: 2.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">Perfect Alibi AI</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Our Alibi Crafting Plans</h1>
+            <p>Choose the perfect tier for your needs, from a simple missed meeting to navigating complex temporal distortions. Seamless explanations, guaranteed.</p>
+        </div>
+    </section>
+
+    <section class="pricing-plans">
+        <div class="container">
+            <h2>Tailored Solutions for Every Predicament</h2>
+            <div class="plans-grid">
+                <!-- Plan 1: Mundane Mirth -->
+                <div class="plan-card" id="mundane-mirth">
+                    <h3>Mundane Mirth</h3>
+                    <div class="price">$19<span>/alibi</span></div>
+                    <ul>
+                        <li>Simple, single-event alibis</li>
+                        <li>Covers common excuses</li>
+                        <li>Basic contextual integration</li>
+                        <li>Email delivery</li>
+                        <li>Up to 2 revisions</li>
+                    </ul>
+                    <button class="btn-select" data-plan="Mundane Mirth">Select Plan</button>
+                </div>
+
+                <!-- Plan 2: Chronal Craftsman -->
+                <div class="plan-card" id="chronal-craftsman">
+                    <h3>Chronal Craftsman</h3>
+                    <div class="price">$49<span>/alibi</span></div>
+                    <ul>
+                        <li>Multi-layered narrative construction</li>
+                        <li>Advanced temporal consistency checks</li>
+                        <li>Personalized scenario details</li>
+                        <li>SMS & Email delivery</li>
+                        <li>Up to 5 revisions</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <button class="btn-select" data-plan="Chronal Craftsman">Select Plan</button>
+                </div>
+
+                <!-- Plan 3: Paradox Platinum -->
+                <div class="plan-card" id="paradox-platinum">
+                    <h3>Paradox Platinum</h3>
+                    <div class="price">$99<span>/alibi</span></div>
+                    <ul>
+                        <li>Complex temporal paradox resolution</li>
+                        <li>Inter-dimensional consistency integration</li>
+                        <li>Full digital footprint consultation</li>
+                        <li>Dedicated Alibi Architect</li>
+                        <li>Unlimited revisions</li>
+                        <li>24/7 Premium support</li>
+                    </ul>
+                    <button class="btn-select" data-plan="Paradox Platinum">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"I needed an excuse for missing my cousin's wedding (again). Perfect Alibi AI whipped up a tale about an urgent, unexpected archaeological dig. My family bought it! Flawless."</p>
+                    <div class="author">- A. Traveler</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The Chronal Craftsman plan is a lifesaver. Had to explain why I was 'seen' in two places at once. The AI wove a brilliant, believable narrative involving a forgotten time-travel prototype. Incredible!"</p>
+                    <div class="author">- Dr. E. Timebender</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"My boss was convinced I was kidnapped by aliens. Thanks to Paradox Platinum, I returned with a detailed, compelling story of negotiating intergalactic trade agreements. Promotion inbound!"</p>
+                    <div class="author">- C. Executive</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+            <p>&copy; 2023 Perfect Alibi AI. All rights reserved. Crafting reality, one excuse at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectButtons = document.querySelectorAll('.btn-select');
+
+            selectButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const planName = this.dataset.plan;
+                    alert(`You have selected the "${planName}" plan! Redirecting to checkout...`);
+                    // In a real application, you would redirect to a checkout page, e.g.:
+                    // window.location.href = `checkout.html?plan=${encodeURIComponent(planName)}`;
+                });
+            });
+
+            // Optional: Add a subtle animation on scroll for pricing cards
+            const planCards = document.querySelectorAll('.plan-card');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    } else {
+                        // Optional: Reset when out of view, or keep visible once animated
+                        // entry.target.style.opacity = '0';
+                        // entry.target.style.transform = 'translateY(20px)';
+                    }
+                });
+            }, {
+                threshold: 0.2 // Trigger when 20% of the item is visible
+            });
+
+            planCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
