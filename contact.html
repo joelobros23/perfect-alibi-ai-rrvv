@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Perfect Alibi AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@400;700&display=swap');
+
+        :root {
+            --primary-bg: #1a1a2e;
+            --secondary-bg: #16213e;
+            --accent-color: #e94560;
+            --text-color: #e0e0e0;
+            --light-text: #b0b0b0;
+            --form-bg: #0f3460;
+            --border-color: #0c7b93;
+            --button-hover: #533483;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--primary-bg);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary-bg);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 0 0 5px rgba(233, 69, 96, 0.7);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 400;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--accent-color);
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.7), rgba(26, 26, 46, 0.7)),
+                        url('https://images.pexels.com/photos/5798157/pexels-photo-5798157.jpeg?auto=compress&cs=tinysrgb&h=650&w=940') no-repeat center center/cover;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(233, 69, 96, 0.8);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            align-items: start;
+        }
+
+        .contact-form-container,
+        .contact-info-container {
+            background-color: var(--secondary-bg);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(233, 69, 96, 0.5);
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            font-weight: 400;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--form-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-status {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            text-align: center;
+            color: var(--light-text);
+        }
+
+        .form-status.success {
+            color: #4CAF50; /* Green for success */
+        }
+
+        .form-status.error {
+            color: #f44336; /* Red for error */
+        }
+
+        /* Contact Info Styling */
+        .contact-info-container p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: var(--light-text);
+            text-align: center;
+        }
+
+        .contact-info-container ul {
+            list-style: none;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        .contact-info-container ul li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info-container ul li strong {
+            color: var(--accent-color);
+            min-width: 90px;
+        }
+
+        .contact-info-container ul li a {
+            color: var(--light-text);
+        }
+
+        .contact-info-container ul li a:hover {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .contact-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 2rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-bg);
+            color: var(--light-text);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-content p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 5px;
+            border: 1px solid transparent;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-color: var(--accent-color);
+            background-color: rgba(233, 69, 96, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-container,
+            .contact-info-container {
+                padding: 2.5rem;
+            }
+
+            nav ul li {
+                margin-left: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                padding: 1rem 2rem;
+            }
+
+            nav .logo {
+                margin-bottom: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 0.8rem 0.5rem;
+            }
+
+            .contact-section h2 {
+                font-size: 1.8rem;
+            }
+            .contact-form-container,
+            .contact-info-container {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            nav ul li {
+                margin: 0 0.5rem 0.5rem;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .contact-form-container,
+            .contact-info-container {
+                padding: 1.5rem;
+            }
+            footer {
+                padding: 2rem 1rem;
+            }
+            .social-links a {
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Perfect Alibi AI</div>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Contact Our AI Alibi Architects</h1>
+                <p>Have questions, need a consultation, or ready to craft your perfect alibi? Get in touch with us.</p>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="contact-form-container">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Alibi Inquiry, Support, etc." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell us how we can help you create your undeniable truth..." required></textarea>
+                    </div>
+                    <button type="submit">Send Alibi Inquiry</button>
+                    <p id="formStatus" class="form-status"></p>
+                </form>
+            </div>
+
+            <div class="contact-info-container">
+                <h2>Our Virtual Hub</h2>
+                <p>Even though our AI operates beyond space and time, our dedicated support team is grounded and ready to assist you in crafting your perfect narrative.</p>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:support@perfectalibi.ai">support@perfectalibi.ai</a></li>
+                    <li><strong>Phone:</strong> <a href="tel:+1-800-ALIBI-AI">+1-800-ALIBI-AI</a> (A.I.B.I)</li>
+                    <li><strong>Headquarters:</strong> AI Nexus Tower, Temporal Anomaly Zone 7, Cyberspace</li>
+                </ul>
+                <img src="https://images.pexels.com/photos/7688548/pexels-photo-7688548.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Futuristic office environment, abstract tech" class="contact-image">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Perfect Alibi AI. All rights reserved. Crafting reality, one alibi at a time.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">Twitter</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="Facebook">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const formStatus = document.getElementById('formStatus');
+
+            // Basic validation
+            if (!name || !email || !subject || !message) {
+                formStatus.textContent = 'Please fill in all fields.';
+                formStatus.className = 'form-status error';
+                return;
+            }
+
+            // Email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                formStatus.textContent = 'Please enter a valid email address.';
+                formStatus.className = 'form-status error';
+                return;
+            }
+
+            // Simulate form submission (in a real scenario, this would send data to a server)
+            formStatus.textContent = 'Sending your inquiry...';
+            formStatus.className = 'form-status';
+
+            setTimeout(() => {
+                // In a real application, you'd send an AJAX request here.
+                // For this example, we'll just show a success message.
+                formStatus.textContent = 'Thank you for contacting Perfect Alibi AI! We will get back to you shortly.';
+                formStatus.className = 'form-status success';
+                document.getElementById('contactForm').reset(); // Clear the form
+            }, 2000); // Simulate a 2-second delay
+        });
+    </script>
+</body>
+</html>
